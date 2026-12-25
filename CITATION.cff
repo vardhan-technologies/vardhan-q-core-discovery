@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "Vardhan Q-Core Discovery — Post-Quantum Cryptographic Inventory & CBOM Platform"
+message: "If you use Vardhan Q-Core Discovery in security audits, research, or compliance documentation, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Burri
+    given-names: Vishnu Vardhan
+    affiliation: "Vardhan Technologies"
+    email: "hello@vishnulabs.com"
+repository-code: "https://github.com/vardhan-technologies/vardhan-q-core-discovery"
+url: "https://www.vishnulabs.com/"
+abstract: "Multi-language post-quantum cryptographic discovery engine generating deterministic CycloneDX 1.6 CBOMs, OASIS SARIF 2.1.0 reports, and Ed25519-signed attestations for NIST FIPS 203/204/205, EU DORA Articles 9-12, UK PRA SS1/21, and ISO 20022 financial systems."
+keywords:
+  - post-quantum-cryptography
+  - pqc
+  - cbom
+  - cyclonedx
+  - sarif
+  - iso-20022
+  - eu-dora
+  - uk-pra-ss1-21
+  - fips-204
+  - ml-dsa-87
+  - ml-kem-1024
+  - ed25519
+  - banking-security
+  - cryptographic-inventory

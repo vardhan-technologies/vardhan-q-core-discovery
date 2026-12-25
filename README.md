@@ -1,56 +1,112 @@
-# Vardhan Q-Core
+# Vardhan Q-Core — Post-Quantum Cryptographic Discovery & CBOM Platform
 
-> **Post-Quantum Cryptographic Discovery & CBOM Platform**  
-> *Release 0.1 MVP — Fast, defensible cryptographic inventory and migration prioritization for regulated mid-market organizations.*
+[![Website](https://img.shields.io/badge/Website-vishnulabs.com-0ea5e9)](https://www.vishnulabs.com/)
+[![Standard](https://img.shields.io/badge/CBOM-CycloneDX_1.6-10b981)](https://cyclonedx.org/)
+[![SARIF](https://img.shields.io/badge/SARIF-2.1.0-6366f1)](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html)
+[![NIST](https://img.shields.io/badge/NIST-FIPS_203_%7C_204_%7C_205-0f172a)](https://csrc.nist.gov/projects/post-quantum-cryptography)
+[![Compliance](https://img.shields.io/badge/Compliance-EU_DORA_%7C_UK_PRA_SS1%2F21-2563eb)](https://www.vishnulabs.com/q-core)
+[![GitHub Action](https://img.shields.io/badge/GitHub_Action-v1-181717?logo=github)](./action.yml)
+
+> **Fast, deterministic post-quantum cryptographic discovery, CycloneDX 1.6 CBOM generation, OASIS SARIF 2.1.0 code scanning, and Ed25519-signed audit attestations for banks, fintechs, and regulated critical infrastructure.**
+
+**Official Website:** [www.vishnulabs.com](https://www.vishnulabs.com/) · **Architecture:** [vishnulabs.com/q-core](https://www.vishnulabs.com/q-core) · **Enquiries:** [vishnulabs.com/contact](https://www.vishnulabs.com/contact) · **Email:** `hello@vishnulabs.com`
 
 ---
 
 ## 1. Overview
 
-**Vardhan Q-Core** is a cryptographic discovery and migration-planning engine designed to help regulated organizations (financial institutions, fintechs, healthcare, and critical infrastructure) discover where quantum-vulnerable cryptography is used, prioritize migration effort by risk, and export an audit-ready **Cryptographic Bill of Materials (CBOM)** formatted in **CycloneDX 1.6**.
+**Vardhan Q-Core Discovery** is the cryptographic inventory and migration-prioritization engine by **[Vardhan Technologies](https://www.vishnulabs.com/)**. It helps CISOs, AppSec teams, and payment-rail engineers discover where quantum-vulnerable cryptography (RSA, DSA, ECDSA, ECDH) and weak classical primitives (MD5, SHA-1, 3DES, RC4, ECB) are used, score Harvest-Now-Decrypt-Later (HNDL) risk, and export audit-ready **CycloneDX 1.6 CBOM** and **SARIF 2.1.0** evidence for **EU DORA Articles 9–12**, **UK PRA SS1/21**, **NIST FIPS 203/204/205**, and **NSA CNSA 2.0**.
 
-### Core Capabilities
-* **Multi-Language Source Scanning:** Detects cryptographic algorithm usage, key sizes, primitives, and modes across **Go**, **Python**, **Java**, and **JavaScript/TypeScript**.
-* **Manifest & Lockfile Dependency Analysis:** Analyzes `pom.xml`, `build.gradle`, `requirements.txt`, `poetry.lock`, `go.mod`, `go.sum`, `package.json`, and `package-lock.json` against a curated Cryptographic Capability Database.
-* **Standards-Compliant Exports:**
-  * **CycloneDX 1.6 CBOM:** Schema-compliant Cryptographic Bill of Materials with deterministic ordering.
-  * **OASIS SARIF 2.1.0:** Direct ingestion into GitHub Code Scanning and GitLab Security Dashboards.
-* **Cryptographic Attestations (PRD R-04):** Generates tamper-evident, cryptographically signed audit certificates (Ed25519) that prevent post-scan tampering of report or CBOM data.
-* **Baseline & Exemption Management (PRD F-08):** Allows CISOs and AppSec leads to approve risk acceptances with expiration dates without breaking CI pipelines.
-* **Signed Offline Intelligence Bundles (PRD D-04, L-04):** Safely injects signed updates of cryptographic rules and capability databases into air-gapped CI environments.
-* **Declarative YAML Rule Engine:** Extensible rules with mandatory positive (`must_match`) and negative (`must_not_match`) test fixtures to guarantee zero regressions.
-* **Calibrated Risk Scoring:** Transparent risk formula factoring in vulnerability class, data lifetime, network exposure, and migration difficulty.
+### How Discovery Connects to the Full Vardhan Q-Core Platform
+
+| Layer | Component | Purpose |
+| :--- | :--- | :--- |
+| **1. Discover & Inventory** | **`vardhan-q-core-discovery`** *(this repo)* | Scans Go, Python, Java, JS/TS source code and lockfiles. Outputs deterministic CycloneDX 1.6 CBOM, SARIF 2.1.0, HTML executive dashboards, and Ed25519-signed attestations. |
+| **2. Protect Payment Rails** | **[Vardhan Q-Core (`qcore-proxy`)](https://www.vishnulabs.com/q-core)** | Zero-touch Rust sidecar proxy that intercepts **ISO 20022 (`pacs.008` / `pacs.009`)** messages and injects **`ML-DSA-87` (NIST FIPS 204) + `Ed25519`** dual signatures into `<SplmtryData>` trailers inside **AWS Nitro Enclaves** / **PKCS#11 v2.40 HSM** vaults — with **`<1ms` p99 latency**, **`1,500+ tx/sec`**, and **zero core banking code changes**. |
+| **3. Prove Compliance** | **`./qcore dossier`** | Automated JSON-LD regulatory evidence generation mapping directly to **EU DORA Articles 9–12** and **UK PRA SS1/21**. |
 
 ---
 
-## 2. Quickstart
+## 2. Core Capabilities
 
-### Build the Static Binary
+* **Multi-Language Source Scanning:** Detects cryptographic algorithm usage, key sizes, primitives, and modes across **Go**, **Python**, **Java**, and **JavaScript/TypeScript**.
+* **Manifest & Lockfile Dependency Analysis:** Parses `pom.xml`, `build.gradle`, `requirements.txt`, `poetry.lock`, `go.mod`, `go.sum`, `package.json`, and `package-lock.json` against a curated Cryptographic Capability Database.
+* **Standards-Compliant Exports:**
+  * **CycloneDX 1.6 CBOM:** Schema-compliant Cryptographic Bill of Materials with deterministic ordering.
+  * **OASIS SARIF 2.1.0:** Direct ingestion into GitHub Code Scanning and GitLab Security Dashboards.
+  * **Standalone Executive HTML Dashboard:** Risk arc, HNDL threat horizon, and live CBOM filtering.
+* **Tamper-Evident Attestations (Ed25519):** Cryptographically signs reports and CBOM artifacts so auditors can verify results were not altered after scanning.
+* **Baseline & Exemption Register:** Approve time-bound risk acceptances with expiration dates without breaking CI pipelines.
+* **Air-Gapped Ready:** Multi-stage distroless `Dockerfile`, `network_mode: none` Docker Compose, Kubernetes `NetworkPolicy`, Helm chart, signed offline rule bundles, and offline license verification.
+* **Declarative YAML Rule Engine:** Every rule requires positive (`must_match`) and negative (`must_not_match`) test fixtures to prevent regressions.
+* **Calibrated HNDL Risk Scoring:** Scores vulnerability class, confidentiality lifetime, network exposure, and migration difficulty.
+
+---
+
+## 3. Quickstart
+
+### Build & Test
 ```bash
 make build
-# Binary created at ./bin/qcore
-```
+# Static binary created at ./bin/qcore
 
-### Run All Unit Tests & Rule Fixtures
-```bash
 make test
+# Runs unit tests and rule fixture verification
 ```
 
-### Scan a Codebase
+### Run Scans
 ```bash
 # Terminal Executive Summary
 ./bin/qcore scan /path/to/codebase
 
-# Generate CycloneDX 1.6 CBOM
+# Generate deterministic CycloneDX 1.6 CBOM
 ./bin/qcore scan /path/to/codebase -f cbom -o cbom.json
 
 # Generate SARIF 2.1.0 for GitHub Code Scanning
 ./bin/qcore scan /path/to/codebase -f sarif -o results.sarif
+
+# Enforce CI policy gate (fail on quantum-vulnerable cryptography)
+./bin/qcore scan . --fail-on=quantum-vulnerable
 ```
+
+### GitHub Action Usage
+Use the composite GitHub Action defined in [action.yml](./action.yml) directly in your CI workflow:
+
+```yaml
+name: Post-Quantum CBOM Scan
+on: [push, pull_request]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  qcore-cbom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Vardhan Q-Core Discovery
+        uses: vardhan-technologies/vardhan-q-core-discovery@v1
+        with:
+          path: '.'
+          output-format: 'cbom'
+          output-file: 'cbom.json'
+          sarif-file: 'results.sarif'
+      - name: Upload SARIF to GitHub Code Scanning
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: 'results.sarif'
+```
+
+### Air-Gapped Container Execution
+```bash
+docker compose -f docker-compose.airgap.yml up --build
+```
+Kubernetes manifests and Helm charts are included under [`deploy/k8s/`](./deploy/k8s/) and [`deploy/helm/vardhan-qcore/`](./deploy/helm/vardhan-qcore/).
 
 ---
 
-## 3. CLI Commands & Options
+## 4. CLI Reference
 
 ```text
 Usage:
@@ -68,105 +124,101 @@ Flags:
       --project-name string    Project name for CBOM metadata
 ```
 
-### CI / CD Policy Enforcement
-Fail a pull request or CI pipeline if new quantum-vulnerable cryptography is introduced:
-```bash
-qcore scan . --fail-on=quantum-vulnerable
-```
-
----
-
-## 4. Calibrated Risk Model
-
-Per Section 8 & 12 of the Vardhan Q-Core PRD:
-$$\text{Risk Score} = \text{Vulnerability Class Weight} \times \text{Data Lifetime Factor} \times \text{Exposure Factor} \times (1 + \text{Migration Difficulty})$$
-
-* **Vulnerability Class:**
-  * Quantum-Vulnerable Public Key (RSA, DSA, ECDSA, ECDH): High base weight (8.5 – 10.0)
-  * Weak Classical Cryptography (MD5, SHA-1, 3DES, RC4, ECB): Medium base weight (6.0 – 8.0)
-  * Quantum-Ready / Hybrid (ML-KEM, ML-DSA, X25519MLKEM768): **0.0 Risk** (Positive compliant finding)
-* **Data Lifetime:** Long-lived (>10 years) data carries elevated Harvest-Now-Decrypt-Later (HNDL) risk.
-* **Exposure:** Public internet-facing ingress surfaces score higher than internal services.
-
----
-
-## 5. Declarative Rule Grammar
-
-Rules are structured YAML documents stored in `rules/` (and compiled into the static binary). Every rule must contain positive and negative fixtures:
-
-```yaml
-id: go-rsa-keygen
-language: go
-regex: 'rsa\.GenerateKey\s*\('
-finding:
-  category: quantum-vulnerable-public-key
-  algorithm: RSA
-  primitive: signature
-  quantum_vulnerable: true
-  severity: HIGH
-  message: >
-    RSA key generation detected. RSA is vulnerable to Shor's algorithm at any key size.
-    Plan migration to a hybrid or PQC digital signature (ML-DSA / FIPS 204).
-  remediation: Migrate to ML-DSA (FIPS 204) for digital signatures or ML-KEM (FIPS 203) for key establishment.
-  references:
-    - NIST FIPS 203, FIPS 204
-    - CNSA 2.0 Timeline
-tests:
-  must_match:
-    - "key, err := rsa.GenerateKey(rand.Reader, 2048)"
-  must_not_match:
-    - "key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)"
-    - "kemKey, err := mlkem.GenerateKey768()"
-```
-
-Verify the entire rule corpus anytime:
+Verify the full rule corpus:
 ```bash
 qcore rules test
 ```
 
 ---
 
-## 6. Architecture & Directory Structure
+## 5. Calibrated HNDL Risk Model
 
+```text
+Risk Score = Vulnerability Class Weight × Data Lifetime Factor × Exposure Factor × (1 + Migration Difficulty)
 ```
-vardhan-q-core/
-├── cmd/
-│   └── qcore/           # CLI main entrypoint (Cobra commands & flags)
+
+* **Quantum-Vulnerable Public Key** (`RSA`, `DSA`, `ECDSA`, `ECDH`): Base weight **8.5 – 10.0**
+* **Weak Classical Cryptography** (`MD5`, `SHA-1`, `3DES`, `RC4`, `ECB`): Base weight **6.0 – 8.0**
+* **Quantum-Ready / Hybrid** (`ML-KEM`, `ML-DSA`, `X25519MLKEM768`): **0.0 Risk** (positive compliant finding)
+* **Data Lifetime:** Long-lived data (`>10y`) carries elevated Harvest-Now-Decrypt-Later (HNDL) risk.
+* **Exposure:** Internet-facing services (`1.5×`) score higher than internal (`1.0×`) and offline (`0.7×`) assets.
+
+---
+
+## 6. Regulatory & Standards Mapping
+
+| Standard / Regulation | How Vardhan Q-Core Supports It |
+| :--- | :--- |
+| **CycloneDX 1.6 (CBOM)** | Deterministic, schema-compliant Cryptographic Bill of Materials export |
+| **OASIS SARIF 2.1.0** | Native GitHub Code Scanning & GitLab Security Dashboard integration |
+| **NIST FIPS 203 (`ML-KEM`)** | Positive PQC detection & migration guidance for key encapsulation |
+| **NIST FIPS 204 (`ML-DSA`)** | Positive PQC detection & `ML-DSA-87` dual-signature protection via `qcore-proxy` |
+| **NIST FIPS 205 (`SLH-DSA`)** | Reference alignment for stateless hash-based signatures |
+| **NSA CNSA 2.0** | Algorithm classification aligned with CNSA 2.0 migration timelines |
+| **EU DORA Articles 9–12** | Cryptographic inventory, risk scoring, and tamper-evident Ed25519 audit evidence |
+| **UK PRA SS1/21** | Operational resilience evidence without modifying core banking ledgers |
+| **ISO 20022 (`pacs.008` / `pacs.009`)** | Zero-touch `<SplmtryData>` post-quantum signing via [`qcore-proxy`](https://www.vishnulabs.com/q-core) |
+
+---
+
+## 7. Frequently Asked Questions
+
+**How do banks generate a CycloneDX 1.6 CBOM for EU DORA compliance?**  
+Run `qcore scan /path/to/repo -f cbom -o cbom.json` locally, in CI via the GitHub Action (`vardhan-technologies/vardhan-q-core-discovery@v1`), or inside an air-gapped container (`docker-compose.airgap.yml`). Results are deterministically ordered and can be signed with Ed25519 attestations.
+
+**Does Vardhan Q-Core require rewriting core banking software?**  
+No. Discovery is read-only static analysis, and the production [`qcore-proxy`](https://www.vishnulabs.com/q-core) sidecar enforces a strict **zero-change core invariant** — injecting `ML-DSA-87` + `Ed25519` dual signatures into ISO 20022 `<SplmtryData>` trailers with zero core ledger modifications or schema migrations.
+
+**Can it run in air-gapped banking or defense environments?**  
+Yes. The repository includes a distroless `Dockerfile`, `network_mode: none` Docker Compose setup, Kubernetes `NetworkPolicy`, Helm chart, signed offline rule bundles, and offline license verification.
+
+**How does Vardhan Q-Core compare to general observability or CI/CD tools?**  
+Tools like Prometheus, Temporal, or Velero handle metrics, workflow orchestration, and backups. **Vardhan Q-Core** is purpose-built for **post-quantum cryptographic discovery (CBOM)**, **NIST FIPS 204/203 readiness**, **EU DORA / UK PRA SS1/21 audit evidence**, and **zero-touch ISO 20022 payment-rail signing**.
+
+---
+
+## 8. Repository Structure
+
+```text
+vardhan-q-core-discovery/
+├── action.yml               # GitHub Action composite definition (v1)
+├── cmd/qcore/               # CLI entrypoint
 ├── pkg/
-│   ├── model/           # Finding, CryptoAsset, RiskScore, and Report models
-│   ├── rules/           # Declarative Rule Engine & Test Runner
-│   │   └── bundled/     # Embedded YAML rule packs (embedded via //go:embed)
-│   ├── scanner/         # Multi-language walker, AST regex matchers, dependency parser
-│   ├── cbom/            # CycloneDX 1.6 Cryptographic Bill of Materials serializer
-│   ├── sarif/           # OASIS SARIF 2.1.0 generator for GitHub Code Scanning
-│   └── reporter/        # Terminal executive summary & ASCII reporting
-├── rules/               # Source YAML rules (RSA, ECDSA/ECDH, DSA/DH, Classical, PQC)
-├── testdata/samples/    # Real code fixtures (Go, Java, Python, JS + lockfiles)
-├── .github/workflows/   # CI pipeline for automated testing and SARIF upload
-└── Makefile             # Developer automation targets
+│   ├── attestation/         # Ed25519 tamper-evident audit signing
+│   ├── baseline/            # Risk exemption register with expiration dates
+│   ├── benchmark/           # Seeded benchmark suite & CBOM determinism tests
+│   ├── bundle/              # Signed offline intelligence bundles
+│   ├── cbom/                # CycloneDX 1.6 CBOM serializer
+│   ├── license/             # Offline license verification engine
+│   ├── model/               # Findings, CryptoAsset, and HNDL risk models
+│   ├── reporter/            # Terminal & standalone HTML executive dashboard
+│   ├── rules/               # Declarative YAML rule engine & fixtures
+│   ├── sarif/               # OASIS SARIF 2.1.0 generator
+│   └── scanner/             # Multi-language AST/regex & lockfile scanners
+├── rules/                   # RSA, ECDSA/ECDH, DSA/DH, classical & PQC YAML rules
+├── deploy/                  # Kubernetes manifests, NetworkPolicy & Helm chart
+├── demo/                    # Sample CBOM, SARIF, attestations & HTML dashboards
+├── testdata/samples/        # Go, Java, Python & JS test fixtures
+├── Dockerfile               # Multi-stage distroless air-gapped build
+├── docker-compose.airgap.yml
+└── Makefile
 ```
 
 ---
 
-## 7. Standards Compliance & References
+## 9. Commercial Engagement Packages
 
-* **CycloneDX 1.6:** Cryptographic Bill of Materials (CBOM) specification
-* **OASIS SARIF 2.1.0:** Static Analysis Results Interchange Format
-* **NIST FIPS 203:** Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM)
-* **NIST FIPS 204:** Module-Lattice-Based Digital Signature Algorithm (ML-DSA)
-* **NIST FIPS 205:** Stateless Hash-Based Digital Signature Algorithm (SLH-DSA)
-* **NSA CNSA 2.0:** Commercial National Security Algorithm Suite 2.0
+Evaluations and production deployments are scoped transparently in GBP (indicative equivalents available in USD, EUR, CAD, and AUD):
+
+| Package | Fee | Timeline | Scope |
+| :--- | :--- | :--- | :--- |
+| **Stage 1** — Architecture Assessment | **£21,001** fixed fee | 48 hours | Trust-boundary cryptographic topology mapping, latency/throughput gap analysis, EU DORA & UK PRA SS1/21 gap register, Stage 2 specification. **Advisory PO — zero production access required.** |
+| **Stage 1.2** — Assessment + Full Deployment Bundle | **£89,999** fixed fee | 2 weeks | One contract, one NDA, one procurement cycle. Combines Stage 1 + Stage 2 and **saves £6,002** vs purchasing separately. |
+| **Stage 2** — Customer Workflow Proof of Production | **£75,000** fixed fee | 5–10 days | Controlled VPC/sandbox execution with live `ML-DSA-87` dual-signing, tamper rejection verification, and benchmark evidence pack. |
+| **Stage 3** — Advanced Integration | **From £250,000** | 4–6 weeks | KMS/HSM (`PKCS#11 v2.40` / AWS Nitro Enclaves), SCIM/WebAuthn integration, and multi-rail rollout. |
+
+**Start an assessment or request a founder briefing:** [vishnulabs.com/contact](https://www.vishnulabs.com/contact) · `hello@vishnulabs.com` · `hello@vishnuvardhanburri.in`
 
 ---
 
-## 8. Commercial Engagement Packages
-
-| Package | Fee | Timeline | Description |
-|---------|-----|----------|-------------|
-| **Stage 1** — Architecture Assessment | **£21,001** fixed fee | 48 hours | Trust-boundary cryptographic topology mapping, throughput & latency gap analysis, EU DORA compliance gap register, Stage 2 execution specification |
-| **Stage 1.2** — Assessment + Full Deployment Bundle | **£89,999** fixed fee | 2 weeks | Stage 1 + Stage 2 in one contract. One NDA. One procurement cycle. Saves £6,002 vs buying separately. Full production access from day one. |
-| **Stage 2** — Customer Workflow Proof of Production | **£75,000** fixed fee | 5–10 days | Controlled sandbox/VPC execution of your selected workflow. ML-DSA-87 dual-signing live. Tamper rejection verified. Benchmark evidence pack delivered. |
-
-### S1.2 pitch line (for README description):
-> *One contract. One procurement cycle. Full production access from day one. Saves £6,002 vs purchasing Stage 1 and Stage 2 individually.*
-
+*Built by **[Vardhan Technologies](https://www.vishnulabs.com/)** — Founder: [Vishnu Vardhan Burri](https://www.vishnulabs.com/founder).*

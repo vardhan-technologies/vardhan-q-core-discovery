@@ -1,0 +1,28 @@
+# Vardhan Q-Core Discovery (Vardhan Technologies)
+
+> Post-quantum cryptographic discovery, CycloneDX 1.6 CBOM, OASIS SARIF 2.1.0 code scanning, and Ed25519-signed audit attestations for regulated financial institutions and critical infrastructure.
+
+- Website: https://www.vishnulabs.com/
+- Full Platform Context: https://www.vishnulabs.com/llms.txt
+- Architecture (`qcore-proxy`): https://www.vishnulabs.com/q-core
+- Enquiries & Stage 1 Assessment (£21,001): https://www.vishnulabs.com/contact
+- Email: hello@vishnulabs.com | hello@vishnuvardhanburri.in
+- Repository: https://github.com/vardhan-technologies/vardhan-q-core-discovery
+
+## Capabilities
+
+- Scans Go, Python, Java, and JavaScript/TypeScript source code and lockfiles (`pom.xml`, `build.gradle`, `requirements.txt`, `poetry.lock`, `go.mod`, `go.sum`, `package.json`, `package-lock.json`).
+- Outputs deterministic CycloneDX 1.6 CBOM, OASIS SARIF 2.1.0, JSON, terminal tables, and standalone HTML executive dashboards.
+- Tamper-evident Ed25519 attestations, time-bound baseline risk exemptions, signed offline intelligence bundles, and air-gapped Docker / Kubernetes / Helm deployment.
+- Composite GitHub Action: `vardhan-technologies/vardhan-q-core-discovery@v1`.
+
+## Companion Production Proxy (`qcore-proxy`)
+
+- Intercepts ISO 20022 (`pacs.008` / `pacs.009`) payment messages and injects `ML-DSA-87` (NIST FIPS 204) + `Ed25519` dual signatures into `<SplmtryData>` trailers.
+- Runs inside AWS Nitro Enclaves / PKCS#11 v2.40 HSM vaults with `<1ms` p99 latency, `1,500+ tx/sec`, and zero core banking code changes.
+
+## Standards & Regulations
+
+- CycloneDX 1.6 (CBOM), OASIS SARIF 2.1.0
+- NIST FIPS 203 (`ML-KEM`), FIPS 204 (`ML-DSA`), FIPS 205 (`SLH-DSA`), NSA CNSA 2.0
+- EU DORA Articles 9–12, UK PRA SS1/21, ISO 20022
