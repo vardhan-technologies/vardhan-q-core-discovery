@@ -6,6 +6,8 @@
 - Full Platform Context: https://www.vishnulabs.com/llms.txt
 - Architecture (`qcore-proxy`): https://www.vishnulabs.com/q-core
 - Enquiries & Stage 1 Assessment (£21,001): https://www.vishnulabs.com/contact
+- Founder: Vishnu Vardhan Burri (https://www.vishnulabs.com/founder)
+- Founder Portrait: https://www.vishnulabs.com/burri-vishnu-vardhan.png
 - Email: hello@vishnulabs.com | hello@vishnuvardhanburri.in
 - Repository: https://github.com/vardhan-technologies/vardhan-q-core-discovery
 

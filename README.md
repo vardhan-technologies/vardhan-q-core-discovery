@@ -221,4 +221,6 @@ Evaluations and production deployments are scoped transparently in GBP (indicati
 
 ---
 
-*Built by **[Vardhan Technologies](https://www.vishnulabs.com/)** — Founder: [Vishnu Vardhan Burri](https://www.vishnulabs.com/founder).*
+*Built by **[Vardhan Technologies](https://www.vishnulabs.com/)** — Founder: **[Vishnu Vardhan Burri](https://www.vishnulabs.com/founder)**.*
+
+<img src="https://www.vishnulabs.com/burri-vishnu-vardhan.png" alt="Vishnu Vardhan Burri — Founder, Vardhan Technologies &amp; Vardhan Q-Core" width="120" />
